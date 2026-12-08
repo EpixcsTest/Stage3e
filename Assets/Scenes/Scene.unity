@@ -453,6 +453,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 172233263}
+  - {fileID: 1404198396}
   - {fileID: 421727862873752065}
   - {fileID: 1918982943}
   m_Father: {fileID: 0}
@@ -7219,6 +7220,50 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Traffic.Waypoint
   m_lookAhead: 3
+--- !u!1 &1404198395
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1404198396}
+  - component: {fileID: 1404198397}
+  m_Layer: 0
+  m_Name: CarCameraControls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1404198396
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1404198395}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 67813501}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1404198397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1404198395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe0382926575db9458ba653f7dd4147d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameLogic.CarCameraControls
 --- !u!1 &1415370015
 GameObject:
   m_ObjectHideFlags: 0
@@ -9550,6 +9595,8 @@ MonoBehaviour:
   m_moveDamping: 8
   m_rotationDamping: 5
   m_maxAngleFromBehind: 30
+  m_circleSpeed: 180
+  m_circleRecoveryDamping: 5
 --- !u!1 &1927563038
 GameObject:
   m_ObjectHideFlags: 0
@@ -25864,11 +25911,6 @@ MonoBehaviour:
   m_steering: 5
   m_maxSteerAngle: 160
   m_minSteerAngle: 60
-  m_bounceFactor: 0.75
-  m_maxBounceSpeed: 12
-  m_minImpactSpeed: 3
-  m_bounceDamping: 6
-  m_speedKeptOnHit: 0.2
 --- !u!64 &6556200372866977845
 MeshCollider:
   m_ObjectHideFlags: 0

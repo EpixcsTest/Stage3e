@@ -27,16 +27,14 @@ namespace GameLogic
 
         private bool HandleKeyboard()
         {
-            Keyboard keyboard = Keyboard.current;
-            
             // if no keyboard is detected, do nothing
-            if (keyboard == null)
+            if (!ControlsUtils.TryGetKeyboard(out Keyboard keyboard))
                 return false;
 
             bool anyKeyPressed = false;
             
             // left
-            if (IsKeyPressed(keyboard.aKey, keyboard.leftArrowKey))
+            if (ControlsUtils.IsKeyPressed(keyboard.aKey, keyboard.leftArrowKey))
             {
                 currentVector.x -= 1f;
                 m_left.pressed = true;
@@ -46,7 +44,7 @@ namespace GameLogic
                 m_left.pressed = false;
 
             // right
-            if (IsKeyPressed(keyboard.dKey, keyboard.rightArrowKey))
+            if (ControlsUtils.IsKeyPressed(keyboard.dKey, keyboard.rightArrowKey))
             {
                 currentVector.x += 1f;
                 m_right.pressed = true;
@@ -56,7 +54,7 @@ namespace GameLogic
                 m_right.pressed = false;
 
             // up
-            if (IsKeyPressed(keyboard.wKey, keyboard.upArrowKey))
+            if (ControlsUtils.IsKeyPressed(keyboard.wKey, keyboard.upArrowKey))
             {
                 currentVector.z += 1f;
                 m_up.pressed = true;
@@ -66,7 +64,7 @@ namespace GameLogic
                 m_up.pressed = false;
 
             // down
-            if (IsKeyPressed(keyboard.sKey, keyboard.downArrowKey))
+            if (ControlsUtils.IsKeyPressed(keyboard.sKey, keyboard.downArrowKey))
             {
                 currentVector.z -= 1f;
                 m_down.pressed = true;
@@ -80,10 +78,8 @@ namespace GameLogic
         
         private void HandleGamepad()
         {
-            Gamepad gamepad = Gamepad.current;
-
             // if no gamepad is detected, do nothing
-            if (gamepad == null)
+            if (!ControlsUtils.TryGetGamepad(out Gamepad gamepad))
                 return;
 
             // left/right steering with left stick
@@ -119,17 +115,6 @@ namespace GameLogic
             }
             else
                 m_down.pressed = false;
-        }
-
-        private bool IsKeyPressed(params KeyControl[] keys)
-        {
-            foreach (KeyControl key in keys)
-            {
-                if (key is { isPressed: true })
-                    return true;
-            }
-
-            return false;
         }
     }
 }
