@@ -25,7 +25,7 @@ namespace Traffic
             if (toAim.sqrMagnitude > 1e-4f)
             {
                 Quaternion targetRotation = Quaternion.LookRotation(toAim, Vector3.up);
-                nextRotation = Quaternion.Slerp(body.rotation, targetRotation, Mathf.Clamp01(deltaTime * damping));
+                nextRotation = Quaternion.Slerp(body.rotation, targetRotation, deltaTime * damping);
             }
 
             body.MoveRotation(nextRotation);

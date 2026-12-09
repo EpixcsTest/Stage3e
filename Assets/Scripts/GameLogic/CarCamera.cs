@@ -11,13 +11,15 @@ namespace GameLogic
         [SerializeField] private float m_moveDamping = 8f;
         [SerializeField] private float m_rotationDamping = 5f;
         [SerializeField] private float m_maxAngleFromBehind = 30f;
-        [SerializeField] private float m_circleSpeed = 10f;
-        [SerializeField] private float m_circleRecoveryDamping = 5f;
+        [SerializeField] private float m_orbitSpeed = 180f;
+        [SerializeField] private float m_orbitRecoveryDamping = 5f;
+        [SerializeField] private float m_orbitPositionDamping = 10f;
 
         private Vector3 m_position;
         private Quaternion m_rotation;
-        private float m_currentYawOffset;
+        private float m_orbitYawOffset;
         private float m_baseYaw;
+        private float m_orbitPositionRatio;
 
         protected override void Awake()
         {
@@ -31,38 +33,53 @@ namespace GameLogic
         {
             float deltaTime = Time.fixedDeltaTime;
 
-            // set position
-            m_position = Vector3.Lerp(transform.position, m_target.position, Mathf.Clamp01(deltaTime * m_moveDamping));
+            // compute position
+            Vector3 targetPosition = m_target.position;
+            m_position = Vector3.Lerp(transform.position, targetPosition, deltaTime * m_moveDamping);
 
-            // rotation (continuous value)
+            // compute rotation (continuous value)
             float targetYaw = m_target.eulerAngles.y;
-            float newYaw = m_baseYaw + Mathf.DeltaAngle(m_baseYaw, targetYaw) * Mathf.Clamp01(deltaTime * m_rotationDamping);
+            float newYaw = m_baseYaw + Mathf.DeltaAngle(m_baseYaw, targetYaw) * deltaTime * m_rotationDamping;
 
-            // camera circle
-            if (CarCameraControls.axisValue == 0f)
+            // camera orbit
+            if (CarCameraControls.orbitAxisValue == 0f)
             {
-                // shortest arc (no car camera controls axis value)
-                m_currentYawOffset = Mathf.DeltaAngle(0f, m_currentYawOffset);
+                // orbit position modifier
+                m_orbitPositionRatio = Mathf.Lerp(m_orbitPositionRatio, 0f, deltaTime * m_orbitPositionDamping);
 
-                // rotation clamp
-                if (Mathf.Abs(m_currentYawOffset) < 1e-5f)
+                // compute orbit yaw offset (shortest arc)
+                m_orbitYawOffset = Mathf.DeltaAngle(0f, m_orbitYawOffset);
+
+                if (Mathf.Abs(m_orbitYawOffset) < 1e-5f)
                 {
-                    m_currentYawOffset = 0f;
+                    m_orbitYawOffset = 0f;
 
+                    // no orbit, apply clamp
                     float remaining = Mathf.DeltaAngle(newYaw, targetYaw);
                     float clampedRemaining = Mathf.Clamp(remaining, -m_maxAngleFromBehind, m_maxAngleFromBehind);
                     newYaw = targetYaw - clampedRemaining;
                 }
                 else
-                    m_currentYawOffset = Mathf.Lerp(m_currentYawOffset, 0f, Mathf.Clamp01(deltaTime * m_circleRecoveryDamping));
+                {
+                    // apply camera orbit
+                    m_orbitYawOffset = Mathf.Lerp(m_orbitYawOffset, 0f, deltaTime * m_orbitRecoveryDamping);
+                }
             }
             else
-                m_currentYawOffset += CarCameraControls.axisValue * m_circleSpeed * deltaTime;
+            {
+                // orbit position modifier
+                m_orbitPositionRatio = Mathf.Lerp(m_orbitPositionRatio, 1f, deltaTime * m_orbitPositionDamping);
 
-            m_baseYaw = newYaw;
+                // apply camera orbit
+                m_orbitYawOffset += CarCameraControls.orbitAxisValue * m_orbitSpeed * deltaTime;
+            }
+
+            // apply orbit position modifier
+            m_position = Vector3.Lerp(m_position, targetPosition, m_orbitPositionRatio);
 
             // set rotation
-            m_rotation = Quaternion.Euler(0f, newYaw + m_currentYawOffset, 0f);
+            m_baseYaw = newYaw;
+            m_rotation = Quaternion.Euler(0f, newYaw + m_orbitYawOffset, 0f);
         }
 
         private void LateUpdate()

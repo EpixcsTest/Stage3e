@@ -7,11 +7,11 @@ namespace GameLogic
 {
     public class CarCameraControls : MonoBehaviour
     {
-        public static float axisValue;
+        public static float orbitAxisValue;
         
         void Update()
         {
-            axisValue = 0f;
+            orbitAxisValue = 0f;
             
             if (!HandleKeyboard())
                 HandleGamepad();
@@ -24,13 +24,13 @@ namespace GameLogic
 
             // turn left
             if (ControlsUtils.IsKeyPressed(keyboard.qKey))
-                axisValue += 1f;
+                orbitAxisValue -= 1f;
             
             // turn right
             if (ControlsUtils.IsKeyPressed(keyboard.eKey))
-                axisValue -= 1f;
+                orbitAxisValue += 1f;
 
-            return axisValue != 0f;
+            return orbitAxisValue != 0f;
         }
 
         private void HandleGamepad()
@@ -41,7 +41,7 @@ namespace GameLogic
             // turn left/right
             AxisControl axisControlX = gamepad.rightStick?.x;
             if (axisControlX != null && axisControlX.value != 0f)
-                axisValue = -axisControlX.value;
+                orbitAxisValue = axisControlX.value;
         }
     }
 }

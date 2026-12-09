@@ -31,7 +31,7 @@ namespace GameLogic
             float speed = m_speed * m_speedRatio;
 
             float steerAngleRatio = Mathf.Abs(speed) / m_speed;
-            float steerAngleTarget = Mathf.Lerp(m_maxSteerAngle, m_minSteerAngle, steerAngleRatio); 
+            float steerAngleTarget = Mathf.Lerp(m_maxSteerAngle, m_minSteerAngle, steerAngleRatio);
 
             // steering
             m_steerRatio = Mathf.Lerp(m_steerRatio, input.x, m_steering * deltaTime);
@@ -42,7 +42,7 @@ namespace GameLogic
             m_rigidBody.MoveRotation(nextRotation);
 
             // car velocity
-            m_rigidBody.linearVelocity =  nextRotation * Vector3.forward * speed;
+            m_rigidBody.linearVelocity = nextRotation * Vector3.forward * speed;
         }
     }
 }
