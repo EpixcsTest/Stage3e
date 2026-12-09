@@ -10,7 +10,7 @@ namespace UI
         [SerializeField] private Color m_colorPressed = Color.cyan;
         [SerializeField] private Image m_image;
         [SerializeField] private Shadow m_shadow;
-        
+
         private Vector2 m_offset;
         private Vector2 m_anchoredPosition;
         private bool m_pressed;

@@ -41,7 +41,7 @@ namespace Misc
         }
 
         public Vector3 forward => m_cachedTransform.forward;
-    
+
         protected virtual void Awake()
         {
             m_cachedTransform = transform;

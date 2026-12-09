@@ -12,9 +12,9 @@ namespace Traffic
         [SerializeField] private Rigidbody m_rigidbody;
 
         private Waypoint m_currentWaypoint;
-        
+
         public Rigidbody rigidbody => m_rigidbody;
-        
+
         public float moveSpeed => m_moveSpeed;
 
         public void SetWaypoint(Waypoint waypoint) => m_currentWaypoint = waypoint;

@@ -27,7 +27,7 @@ namespace Traffic
                 Vector3 outgoing = next.position - current.position;
                 incoming.y = 0f;
                 outgoing.y = 0f;
-                
+
                 Vector3 planeNormal = incoming.normalized + outgoing.normalized;
                 if (planeNormal.sqrMagnitude < 1e-4f)
                     planeNormal = outgoing;
@@ -47,19 +47,19 @@ namespace Traffic
             {
                 if (waypoint == current)
                     continue;
-                
+
                 Vector3 vector = waypoint.position - originPosition;
                 float sqrDistance = Vector3.SqrMagnitude(vector);
                 if (sqrDistance > minSqrDistance)
                     continue;
-                
+
                 if (Vector3.Dot(forwardVector, vector.normalized) <= 0)
                     continue;
-                
+
                 minSqrDistance = sqrDistance;
                 next = waypoint;
             }
-            
+
             return next != null;
         }
     }

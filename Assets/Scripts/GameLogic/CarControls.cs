@@ -130,7 +130,7 @@ namespace GameLogic
             }
             else
                 m_down.pressed = false;
-            
+
             // handbrake
             if (ControlsUtils.IsButtonPressed(gamepad.aButton))
             {
