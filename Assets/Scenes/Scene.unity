@@ -5434,7 +5434,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 120, y: 50, z: 1}
-  m_Center: {x: 0, y: 25, z: 76}
+  m_Center: {x: 0, y: 25, z: 75}
 --- !u!65 &505926195
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5475,8 +5475,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 50, z: 153}
-  m_Center: {x: 60.5, y: 25, z: 0}
+  m_Size: {x: 1, y: 50, z: 152}
+  m_Center: {x: 60.5, y: 25, z: -0.5}
 --- !u!65 &505926197
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5496,8 +5496,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 50, z: 153}
-  m_Center: {x: -60.5, y: 25, z: 0}
+  m_Size: {x: 1, y: 50, z: 152}
+  m_Center: {x: -60.5, y: 25, z: -0.5}
 --- !u!1 &518360975
 GameObject:
   m_ObjectHideFlags: 0
@@ -15624,6 +15624,7 @@ MonoBehaviour:
   m_orbitSpeed: 180
   m_orbitRecoveryDamping: 5
   m_orbitPositionDamping: 10
+  m_orbitRecoverCooldown: 1
 --- !u!1 &1927563038
 GameObject:
   m_ObjectHideFlags: 0
