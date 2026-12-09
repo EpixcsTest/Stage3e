@@ -7,15 +7,35 @@ namespace GameLogic
     public class CarCharacter : CachedTransformMonoBehaviour
     {
         [SerializeField] public Rigidbody m_rigidBody;
+        
+        [Header("Velocity")]
         [SerializeField] public float m_speed = 20f;
         [SerializeField] public float m_acceleration = 2f;
         [SerializeField] public float m_deceleration = 1f;
+        
+        [Header("Steering")]
         [SerializeField] public float m_steering = 5f;
         [SerializeField] public float m_maxSteerAngle = 160f;
         [SerializeField] public float m_minSteerAngle = 60f;
+        
+        [Header("Grip")]
+        [SerializeField] public float m_grip = 30f;
+        [SerializeField] public float m_handbrakeGrip = 2.5f;
+        
+        [Header("Handbrake")]
+        [SerializeField] public float m_handbrakeSteerMultiplier = 1.6f;
+        [SerializeField] public float m_handbrakeDeceleration = .6f;
+        [SerializeField] public float m_maxDriftAngle = 55f;
 
         private float m_speedRatio;
         private float m_steerRatio;
+        private float m_moveYaw;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            m_moveYaw = m_rigidBody.rotation.eulerAngles.y;
+        }
 
         public void FixedUpdate()
         {
@@ -23,15 +43,25 @@ namespace GameLogic
 
             float deltaTime = Time.fixedDeltaTime;
             Vector3 input = CarControls.currentVector;
+            bool handbrake = CarControls.handbrake;
 
             // acceleration/deceleration
             float speedTarget = input.z;
             float speedRate = input.z <= 0f ? m_deceleration : m_acceleration;
             m_speedRatio = Mathf.Lerp(m_speedRatio, speedTarget, speedRate * deltaTime);
+
+            // handbrake reduces speed
+            if (handbrake)
+                m_speedRatio = Mathf.Lerp(m_speedRatio, 0f, m_handbrakeDeceleration * deltaTime);
+
             float speed = m_speed * m_speedRatio;
 
             float steerAngleRatio = Mathf.Abs(speed) / m_speed;
             float steerAngleTarget = Mathf.Lerp(m_maxSteerAngle, m_minSteerAngle, steerAngleRatio);
+
+            // handbrake make the car rotate further
+            if (handbrake)
+                steerAngleTarget *= m_handbrakeSteerMultiplier;
 
             // steering
             m_steerRatio = Mathf.Lerp(m_steerRatio, input.x, m_steering * deltaTime);
@@ -41,8 +71,18 @@ namespace GameLogic
             Quaternion nextRotation = m_rigidBody.rotation * Quaternion.Euler(0f, steerAngle, 0f);
             m_rigidBody.MoveRotation(nextRotation);
 
+            // compute drift
+            float bodyYaw = nextRotation.eulerAngles.y;
+            float grip = handbrake ? m_handbrakeGrip : m_grip;
+            m_moveYaw = Mathf.LerpAngle(m_moveYaw, bodyYaw, grip * deltaTime);
+
+            // clamp drift
+            float driftAngle = Mathf.Clamp(Mathf.DeltaAngle(bodyYaw, m_moveYaw), -m_maxDriftAngle, m_maxDriftAngle);
+            m_moveYaw = bodyYaw + driftAngle;
+
             // car velocity
-            m_rigidBody.linearVelocity = nextRotation * Vector3.forward * speed;
+            Vector3 moveDirection = Quaternion.Euler(0f, m_moveYaw, 0f) * Vector3.forward;
+            m_rigidBody.linearVelocity = moveDirection * speed;
         }
     }
 }

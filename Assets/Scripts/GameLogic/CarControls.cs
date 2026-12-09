@@ -10,19 +10,21 @@ namespace GameLogic
     public class CarControls : MonoBehaviour
     {
         public static Vector3 currentVector = Vector3.zero;
+        public static bool handbrake;
 
         [SerializeField] public ControlsPressDisplay m_left;
         [SerializeField] public ControlsPressDisplay m_right;
         [SerializeField] public ControlsPressDisplay m_up;
         [SerializeField] public ControlsPressDisplay m_down;
-        
+        [SerializeField] public ControlsPressDisplay m_handbrake;
+
         void Update()
         {
             // direction vector need to be reset before handling the controls
             currentVector = Vector3.zero;
-            
-           if (!HandleKeyboard())
-               HandleGamepad();
+
+            if (!HandleKeyboard())
+                HandleGamepad();
         }
 
         private bool HandleKeyboard()
@@ -32,7 +34,7 @@ namespace GameLogic
                 return false;
 
             bool anyKeyPressed = false;
-            
+
             // left
             if (ControlsUtils.IsKeyPressed(keyboard.aKey, keyboard.leftArrowKey))
             {
@@ -73,9 +75,22 @@ namespace GameLogic
             else
                 m_down.pressed = false;
 
+            // handbrake
+            if (ControlsUtils.IsKeyPressed(keyboard.spaceKey))
+            {
+                handbrake = true;
+                m_handbrake.pressed = true;
+                anyKeyPressed = true;
+            }
+            else
+            {
+                handbrake = false;
+                m_handbrake.pressed = false;
+            }
+
             return anyKeyPressed;
         }
-        
+
         private void HandleGamepad()
         {
             // if no gamepad is detected, do nothing
@@ -115,6 +130,18 @@ namespace GameLogic
             }
             else
                 m_down.pressed = false;
+            
+            // handbrake
+            if (ControlsUtils.IsButtonPressed(gamepad.aButton))
+            {
+                handbrake = true;
+                m_handbrake.pressed = true;
+            }
+            else
+            {
+                handbrake = false;
+                m_handbrake.pressed = false;
+            }
         }
     }
 }

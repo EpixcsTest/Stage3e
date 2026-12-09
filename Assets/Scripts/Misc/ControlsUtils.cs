@@ -16,6 +16,17 @@ namespace Misc
             return false;
         }
 
+        public static bool IsButtonPressed(params ButtonControl[] buttons)
+        {
+            foreach (ButtonControl button in buttons)
+            {
+                if (button is { isPressed: true })
+                    return true;
+            }
+
+            return false;
+        }
+
         public static bool TryGetKeyboard(out Keyboard keyboard)
         {
             keyboard = Keyboard.current;
