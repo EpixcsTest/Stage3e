@@ -89,7 +89,7 @@ namespace GameLogic
             m_rigidBody.linearVelocity = moveDirection * currentSpeed;
 
             // wheels rotation speed
-            float targetWheelSpeedRatio = Mathf.Max(finalSpeedRatio, Mathf.Abs(driftAngle) / m_maxDriftAngle);
+            float targetWheelSpeedRatio = Mathf.Max(Mathf.Abs(finalSpeedRatio), Mathf.Abs(driftAngle) / m_maxDriftAngle) * Mathf.Sign(finalSpeedRatio);
             float wheelStep = m_wheelSpeedDamping * deltaTime;
             foreach (CarWheel wheel in m_wheels)
                 wheel.SetSpeedRatio(finalSpeedRatio, Mathf.Lerp(wheel.speedRatio, targetWheelSpeedRatio, wheelStep));
