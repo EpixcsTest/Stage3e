@@ -10,13 +10,13 @@ namespace GameLogic
     public class CarControls : MonoBehaviour
     {
         public static Vector3 currentVector = Vector3.zero;
-        public static bool handbrake;
+        public static bool drift;
 
         [SerializeField] public ControlsPressDisplay m_left;
         [SerializeField] public ControlsPressDisplay m_right;
         [SerializeField] public ControlsPressDisplay m_up;
         [SerializeField] public ControlsPressDisplay m_down;
-        [SerializeField] public ControlsPressDisplay m_handbrake;
+        [SerializeField] public ControlsPressDisplay m_drift;
 
         void Update()
         {
@@ -75,17 +75,17 @@ namespace GameLogic
             else
                 m_down.pressed = false;
 
-            // handbrake
+            // drift
             if (ControlsUtils.IsKeyPressed(keyboard.spaceKey))
             {
-                handbrake = true;
-                m_handbrake.pressed = true;
+                drift = true;
+                m_drift.pressed = true;
                 anyKeyPressed = true;
             }
             else
             {
-                handbrake = false;
-                m_handbrake.pressed = false;
+                drift = false;
+                m_drift.pressed = false;
             }
 
             return anyKeyPressed;
@@ -131,16 +131,16 @@ namespace GameLogic
             else
                 m_down.pressed = false;
 
-            // handbrake
+            // drift
             if (ControlsUtils.IsButtonPressed(gamepad.aButton))
             {
-                handbrake = true;
-                m_handbrake.pressed = true;
+                drift = true;
+                m_drift.pressed = true;
             }
             else
             {
-                handbrake = false;
-                m_handbrake.pressed = false;
+                drift = false;
+                m_drift.pressed = false;
             }
         }
     }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Misc
 {
-    public class HandbrakeVFX : MonoBehaviour
+    public class DriftVFX : MonoBehaviour
     {
         [SerializeField] private ParticleSystem[] m_vfx;
         private bool m_isPlaying;
@@ -15,7 +15,7 @@ namespace Misc
 
         private void Update()
         {
-            if (CarControls.handbrake && Mathf.Abs(CarCharacter.currentSpeed) > 1f)
+            if (CarControls.drift && Mathf.Abs(CarCharacter.currentSpeed) > 1f)
                 Play();
             else
                 Stop();
